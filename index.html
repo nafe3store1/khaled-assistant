@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خالد</title>
+<meta name="theme-color" content="#0f1115">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  :root{
+    --bg:#0f1115; --card:#171a21; --card2:#1f232c; --line:#272c37;
+    --txt:#e8eaed; --dim:#9aa3b2; --accent:#34d399; --accent2:#0ea5a4;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--txt);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+    font-size:18px; line-height:1.65;
+    display:flex; flex-direction:column;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  header{
+    position:sticky; top:0; z-index:5; background:rgba(15,17,21,.96);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    padding:10px 14px; display:flex; align-items:center; gap:8px;
+  }
+  .logo{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-weight:800;color:#06231a;font-size:18px;
+  }
+  header h1{font-size:19px; margin:0; font-weight:700; flex:1}
+  header .sub{font-size:12px;color:var(--dim);font-weight:400;display:block;margin-top:-2px}
+  .hbtn{
+    background:var(--card2); color:var(--txt); border:1px solid var(--line);
+    border-radius:11px; padding:8px 12px; font-size:14px; font-family:inherit;
+  }
+  .hbtn:active{background:#2a303b}
+  main{flex:1; padding:14px; overflow-y:auto; -webkit-overflow-scrolling:touch}
+  .msg{margin-bottom:16px; display:flex; flex-direction:column; gap:6px}
+  .me{align-self:flex-start; align-items:flex-start}
+  .bot{align-items:flex-start}
+  .bubble{
+    max-width:92%; border-radius:16px; padding:12px 14px; white-space:pre-wrap; word-wrap:break-word;
+  }
+  .me .bubble{background:var(--card2); border:1px solid var(--line)}
+  .bot .bubble{background:var(--card); border:1px solid var(--line)}
+  .srcs{display:flex; flex-direction:column; gap:6px; max-width:92%}
+  .srcs a{
+    color:var(--accent); font-size:14px; text-decoration:none;
+    background:var(--card2); border:1px solid var(--line); border-radius:10px;
+    padding:7px 10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .dots{display:inline-flex; gap:5px; align-items:center; color:var(--dim); font-size:15px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:b 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes b{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  footer{
+    position:sticky; bottom:0; background:rgba(15,17,21,.97); border-top:1px solid var(--line);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:8px; align-items:flex-end;
+  }
+  textarea{
+    flex:1; resize:none; background:var(--card2); color:var(--txt); border:1px solid var(--line);
+    border-radius:14px; padding:12px 14px; font-family:inherit; font-size:17px; max-height:130px; min-height:50px;
+  }
+  textarea:focus{outline:none; border-color:var(--accent2)}
+  #send{
+    width:52px;height:52px;flex:0 0 auto;border-radius:14px;border:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#06231a; font-size:22px; font-weight:800;
+  }
+  #send:disabled{opacity:.5}
+  .sheet{
+    position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; z-index:20;
+  }
+  .sheet.open{display:block}
+  .panel{
+    position:absolute; inset:auto 0 0 0; background:var(--bg); border-top:1px solid var(--line);
+    border-radius:20px 20px 0 0; padding:16px 14px calc(16px + env(safe-area-inset-bottom));
+    max-height:82vh; overflow-y:auto;
+  }
+  .panel h2{font-size:18px; margin:0 0 12px}
+  .row{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:10px 12px; margin-bottom:8px; display:flex; gap:10px; align-items:center; font-size:16px;
+  }
+  .row span{flex:1}
+  .del{background:#2a1c1c; color:#ff8a8a; border:1px solid #3a2626; border-radius:9px; padding:6px 10px; font-family:inherit; font-size:13px}
+  .empty{color:var(--dim); font-size:15px; text-align:center; padding:18px 0}
+  .savebox{display:flex; gap:8px; margin-top:6px}
+  .savebox input{
+    flex:1; background:var(--card2); border:1px solid var(--line); color:var(--txt);
+    border-radius:12px; padding:12px; font-family:inherit; font-size:16px;
+  }
+  .savebox button{
+    background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#06231a; border:0;
+    border-radius:12px; padding:0 16px; font-family:inherit; font-weight:700; font-size:15px;
+  }
+  .close{position:absolute; left:14px; top:14px; background:var(--card2); color:var(--dim); border:1px solid var(--line); border-radius:10px; padding:6px 10px; font-family:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">خ</div>
+  <h1>خالد <span class="sub">مساعدك الشخصي</span></h1>
+  <button class="hbtn" id="btnSave">احفظ</button>
+  <button class="hbtn" id="btnMem">اللي فاكره</button>
+</header>
+
+<main id="chat"></main>
+
+<footer>
+  <textarea id="q" rows="1" placeholder="اسأل أي حاجة…"></textarea>
+  <button id="send" aria-label="ابعت">↑</button>
+</footer>
+
+<div class="sheet" id="sheet">
+  <div class="panel" id="panel">
+    <button class="close" id="closeSheet">قفل</button>
+    <h2 id="panelTitle">اللي فاكره</h2>
+    <div id="panelBody"></div>
+  </div>
+</div>
+
+<script type="module">
+import * as mem from './memory.js';
+
+const PROXY = 'https://script.google.com/macros/s/AKfycbzLUxcPZEiAA419qPqCniajw0Eya3yJ4wxqYTq85LkQycj0YroPtyc1guQxihfW5XM1/exec';
+
+const chat = document.getElementById('chat');
+const q = document.getElementById('q');
+const send = document.getElementById('send');
+const sheet = document.getElementById('sheet');
+const panelTitle = document.getElementById('panelTitle');
+const panelBody = document.getElementById('panelBody');
+
+function el(tag, cls, txt) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+
+function addMe(text) {
+  const w = el('div', 'msg me');
+  w.appendChild(el('div', 'bubble', text));
+  chat.appendChild(w);
+  scroll();
+}
+
+function addBot(answer, sources) {
+  const w = el('div', 'msg bot');
+  w.appendChild(el('div', 'bubble', answer));
+  if (sources && sources.length) {
+    const s = el('div', 'srcs');
+    sources.forEach((x) => {
+      const a = el('a', '', '↗ ' + (x.title || x.url));
+      a.href = x.url;
+      a.target = '_blank';
+      a.rel = 'noopener';
+      s.appendChild(a);
+    });
+    w.appendChild(s);
+  }
+  chat.appendChild(w);
+  scroll();
+}
+
+function addThinking() {
+  const w = el('div', 'msg bot');
+  w.id = 'thinking';
+  const b = el('div', 'bubble');
+  b.innerHTML = '<span class="dots">بيدور<i></i><i></i><i></i></span>';
+  w.appendChild(b);
+  chat.appendChild(w);
+  scroll();
+}
+
+function stopThinking() {
+  const t = document.getElementById('thinking');
+  if (t) t.remove();
+}
+
+function scroll() {
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function jsonp(url) {
+  return new Promise((resolve, reject) => {
+    const cb = 'cb' + Math.random().toString(36).slice(2);
+    const s = document.createElement('script');
+    let done = false;
+    const finish = (fn, arg) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      s.remove();
+      fn(arg);
+    };
+    const timer = setTimeout(() => finish(reject, new Error('timeout')), 70000);
+    window[cb] = (d) => finish(resolve, d);
+    s.onerror = () => finish(reject, new Error('net'));
+    s.src = url + '&callback=' + cb;
+    document.body.appendChild(s);
+  });
+}
+
+async function ask(text) {
+  addMe(text);
+  addThinking();
+  send.disabled = true;
+  try {
+    const m = mem.relevant(text);
+    const url = PROXY + '?q=' + encodeURIComponent(text) + '&mem=' + encodeURIComponent(m);
+    const d = await jsonp(url);
+    stopThinking();
+    if (d && d.ok) addBot(d.answer, d.sources);
+    else addBot((d && d.error) || 'مش عارف أرد دلوقتي، جرب تاني.', []);
+  } catch (e) {
+    stopThinking();
+    addBot('النت قطع أو الرد اتأخر. جرب تاني.', []);
+  } finally {
+    send.disabled = false;
+  }
+}
+
+function submit() {
+  const text = q.value.trim();
+  if (!text) return;
+  q.value = '';
+  q.style.height = 'auto';
+  ask(text);
+}
+
+send.onclick = submit;
+q.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit(); }
+});
+q.addEventListener('input', () => {
+  q.style.height = 'auto';
+  q.style.height = Math.min(q.scrollHeight, 130) + 'px';
+});
+
+function openSheet(title, html) {
+  panelTitle.textContent = title;
+  panelBody.innerHTML = html;
+  sheet.classList.add('open');
+}
+document.getElementById('closeSheet').onclick = () => sheet.classList.remove('open');
+sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.classList.remove('open'); });
+
+function renderMem() {
+  const arr = mem.list();
+  panelBody.innerHTML = '';
+  if (!arr.length) {
+    panelBody.appendChild(el('div', 'empty', 'لسه مفيش حاجة محفوظة. دوس «احفظ» وزود سطر عنك.'));
+    return;
+  }
+  arr.forEach((line) => {
+    const row = el('div', 'row');
+    row.appendChild(el('span', '', line));
+    const b = el('button', 'del', 'امسح');
+    b.onclick = () => { mem.remove(line); renderMem(); };
+    row.appendChild(b);
+    panelBody.appendChild(row);
+  });
+}
+
+document.getElementById('btnMem').onclick = () => { renderMem(); openSheet('اللي فاكره', ''); renderMem(); };
+
+document.getElementById('btnSave').onclick = () => {
+  openSheet('احفظ سطر عنك', '<div class="savebox"><input id="sv" placeholder="مثال: بحب القهوة السادة"><button id="svb">احفظ</button></div>');
+  const inp = document.getElementById('sv');
+  const btn = document.getElementById('svb');
+  const doSave = () => {
+    const t = inp.value.trim();
+    if (!t) return;
+    mem.add(t);
+    sheet.classList.remove('open');
+    addBot('تمام، حفظته: ' + t, []);
+  };
+  btn.onclick = doSave;
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSave(); });
+  setTimeout(() => inp.focus(), 100);
+};
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+
+addBot('أهلاً يا خالد 👋 اسألني أي حاجة، وأنا هدور على النت وأرد عليك بالمصادر.', []);
+</script>
+</body>
+</html>
