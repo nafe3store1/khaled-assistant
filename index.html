@@ -149,9 +149,14 @@ function addMe(text) {
   scroll();
 }
 
+function cleanAnswer(a) {
+  // الروابط بتظهر كشرائح تحت، فبنشيل سطر المصادر من نص الرد
+  return String(a || '').split(/المصادر\s*:/)[0].trim();
+}
+
 function addBot(answer, sources) {
   const w = el('div', 'msg bot');
-  w.appendChild(el('div', 'bubble', answer));
+  w.appendChild(el('div', 'bubble', cleanAnswer(answer)));
   if (sources && sources.length) {
     const s = el('div', 'srcs');
     sources.forEach((x) => {
@@ -213,10 +218,11 @@ async function ask(text) {
   send.disabled = true;
   try {
     const m = mem.relevant(text);
+    const personal = !!m && text.length < 45;
     const url = PROXY + '?q=' + encodeURIComponent(text) + '&mem=' + encodeURIComponent(m);
     const d = await jsonp(url);
     stopThinking();
-    if (d && d.ok) addBot(d.answer, d.sources);
+    if (d && d.ok) addBot(d.answer, personal ? [] : d.sources);
     else addBot((d && d.error) || 'مش عارف أرد دلوقتي، جرب تاني.', []);
   } catch (e) {
     stopThinking();
