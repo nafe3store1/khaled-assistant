@@ -1,4 +1,4 @@
-const CACHE = 'khaled-v2';
+const CACHE = 'khaled-v3';
 const ASSETS = ['./', './index.html', './memory.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
