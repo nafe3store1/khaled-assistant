@@ -126,7 +126,7 @@
 <script type="module">
 import * as mem from './memory.js';
 
-const PROXY = 'https://script.google.com/macros/s/AKfycbzLUxcPZEiAA419qPqCniajw0Eya3yJ4wxqYTq85LkQycj0YroPtyc1guQxihfW5XM1/exec';
+const PROXY = 'https://script.google.com/macros/s/AKfycbxyWv0N1pN7kE0DaV1CJaJJV35vR5Fgf9MO27akMZy5_OhwBj8LFh--XPz3-HvHur7g/exec';
 
 const chat = document.getElementById('chat');
 const q = document.getElementById('q');
@@ -204,7 +204,7 @@ function jsonp(url) {
       s.remove();
       fn(arg);
     };
-    const timer = setTimeout(() => finish(reject, new Error('timeout')), 70000);
+    const timer = setTimeout(() => finish(reject, new Error('timeout')), 45000);
     window[cb] = (d) => finish(resolve, d);
     s.onerror = () => finish(reject, new Error('net'));
     s.src = url + '&callback=' + cb;
@@ -226,7 +226,7 @@ async function ask(text) {
     else addBot((d && d.error) || 'مش عارف أرد دلوقتي، جرب تاني.', []);
   } catch (e) {
     stopThinking();
-    addBot('النت قطع أو الرد اتأخر. جرب تاني.', []);
+    addBot('مش قادر أوصل للمساعد دلوقتي — اتأكد من النت وجرب تاني.', []);
   } finally {
     send.disabled = false;
   }
