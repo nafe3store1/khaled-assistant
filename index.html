@@ -126,7 +126,7 @@
 <script type="module">
 import * as mem from './memory.js';
 
-const PROXY = 'https://script.google.com/macros/s/AKfycbxyWv0N1pN7kE0DaV1CJaJJV35vR5Fgf9MO27akMZy5_OhwBj8LFh--XPz3-HvHur7g/exec';
+const PROXY = 'https://script.google.com/macros/s/AKfycbyqOjmn0Um3IEKfCKXgq4Pcgh6aCIVoByxlxeMbDk1jlijBsPoSeo9_RSkFiVS3I8LC/exec';
 
 const chat = document.getElementById('chat');
 const q = document.getElementById('q');
@@ -218,7 +218,7 @@ async function ask(text) {
   send.disabled = true;
   try {
     const m = mem.relevant(text);
-    const personal = !!m && text.length < 45;
+    const personal = !!m && text.length < 45 && /(انا|أنا|عندي|بتاعي|بتاعتي|فاكر|فاكرني|معلوماتي|عن نفسي)/.test(text);
     const url = PROXY + '?q=' + encodeURIComponent(text) + '&mem=' + encodeURIComponent(m);
     const d = await jsonp(url);
     stopThinking();
